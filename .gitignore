@@ -10,3 +10,8 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+
+# Environment files
+.env
+.env.*
+!.env.example
