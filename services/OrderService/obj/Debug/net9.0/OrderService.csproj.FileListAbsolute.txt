@@ -70,3 +70,4 @@ D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\OrderServic
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\OrderService\obj\Debug\net9.0\OrderService.pdb
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\OrderService\obj\Debug\net9.0\OrderService.genruntimeconfig.cache
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\OrderService\obj\Debug\net9.0\ref\OrderService.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\OrderService\obj\Debug\net9.0\swae.build.ex.cache

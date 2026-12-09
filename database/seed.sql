@@ -13,7 +13,13 @@ USE UserDB;
 GO
 
 -- User 1: Khach hang Pham Ngoc Son
-IF NOT EXISTS (SELECT 1 FROM dbo.Users WHERE Email = N'2355010172@kientrucanhanoi.edu.vn')
+--IF NOT EXISTS (SELECT 1 FROM dbo.Users WHERE Email = N'2355010172@kientrucanhanoi.edu.vn')
+IF NOT EXISTS (
+    SELECT 1
+    FROM dbo.Users
+    WHERE UserId = 'A1000000-0000-0000-0000-000000000001'
+       OR Email = N'2355010172@kientrucanhanoi.edu.vn'
+)
 BEGIN
     INSERT INTO dbo.Users
         (UserId, FullName, Email, PasswordHash, RoleId, IsActive)
@@ -39,7 +45,13 @@ END;
 GO
 
 -- User 3: Administrator
-IF NOT EXISTS (SELECT 1 FROM dbo.Users WHERE Email = N'admin@shopmini.com')
+--IF NOT EXISTS (SELECT 1 FROM dbo.Users WHERE Email = N'admin@shopmini.com')
+IF NOT EXISTS (
+    SELECT 1
+    FROM dbo.Users
+    WHERE UserId = 'A1000000-0000-0000-0000-000000000003'
+       OR Email = N'admin@shopmini.com'
+)
 BEGIN
     INSERT INTO dbo.Users
         (UserId, FullName, Email, PasswordHash, RoleId, IsActive)
@@ -169,13 +181,31 @@ IF NOT EXISTS (SELECT 1 FROM dbo.Carts WHERE CartId = 'C1000000-0000-0000-0000-0
 GO
 
 -- Cac san pham trong gio hang cua Son
-IF NOT EXISTS (SELECT 1 FROM dbo.CartItems WHERE CartItemId = 'C2000000-0000-0000-0000-000000000001')
+--IF NOT EXISTS (SELECT 1 FROM dbo.CartItems WHERE CartItemId = 'C2000000-0000-0000-0000-000000000001')
+IF NOT EXISTS (
+    SELECT 1
+    FROM dbo.CartItems
+    WHERE CartItemId = 'C2000000-0000-0000-0000-000000000001'
+       OR (
+            CartId = 'C1000000-0000-0000-0000-000000000001'
+            AND ProductId = 'B2000000-0000-0000-0000-000000000001'
+       )
+)
     INSERT INTO dbo.CartItems (CartItemId, CartId, ProductId, Quantity)
     VALUES ('C2000000-0000-0000-0000-000000000001',
             'C1000000-0000-0000-0000-000000000001',
             'B2000000-0000-0000-0000-000000000001', 1); -- 1 Bàn phím Aula F75
 
-IF NOT EXISTS (SELECT 1 FROM dbo.CartItems WHERE CartItemId = 'C2000000-0000-0000-0000-000000000002')
+--IF NOT EXISTS (SELECT 1 FROM dbo.CartItems WHERE CartItemId = 'C2000000-0000-0000-0000-000000000002')
+IF NOT EXISTS (
+    SELECT 1
+    FROM dbo.CartItems
+    WHERE CartItemId = 'C2000000-0000-0000-0000-000000000002'
+       OR (
+            CartId = 'C1000000-0000-0000-0000-000000000001'
+            AND ProductId = 'B2000000-0000-0000-0000-000000000005'
+       )
+)
     INSERT INTO dbo.CartItems (CartItemId, CartId, ProductId, Quantity)
     VALUES ('C2000000-0000-0000-0000-000000000002',
             'C1000000-0000-0000-0000-000000000001',

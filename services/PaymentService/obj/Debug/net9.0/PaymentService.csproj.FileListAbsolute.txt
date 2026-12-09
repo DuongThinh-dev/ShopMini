@@ -70,3 +70,4 @@ D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\PaymentServ
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\PaymentService\obj\Debug\net9.0\PaymentService.pdb
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\PaymentService\obj\Debug\net9.0\PaymentService.genruntimeconfig.cache
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\PaymentService\obj\Debug\net9.0\ref\PaymentService.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\PaymentService\obj\Debug\net9.0\swae.build.ex.cache

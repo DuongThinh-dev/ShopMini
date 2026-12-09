@@ -150,8 +150,8 @@ public class OrderService : IOrderService
         order.UpdatedAt = DateTime.UtcNow;
         order.Status = OrderStatus.PendingConfirmation;
 
-        // Chờ thanh toán
-        order.Status = OrderStatus.PendingPayment;
+        // // Chờ thanh toán
+        // order.Status = OrderStatus.PendingPayment;
 
         // Gán OrderId cho OrderItems
         foreach (var item in order.OrderItems)

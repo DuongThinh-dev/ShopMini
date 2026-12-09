@@ -37,6 +37,48 @@ public class UserService : IUserService
     }
 
     // Tạo User mới
+    // public async Task<User> CreateUserAsync(CreateUserRequestDto request)
+    // {
+    //     string email = request.Email.Trim().ToLowerInvariant();
+
+    //     // Kiểm tra Email đã tồn tại
+    //     var existingUser = await _userRepository.GetByEmailAsync(email);
+
+    //     if (existingUser != null)
+    //     {
+    //         throw new InvalidOperationException("Email đã được sử dụng!");
+    //     }
+
+    //     // Kiểm tra Role có tồn tại không
+    //     var role = await _roleRepository.GetByIdAsync(request.RoleId);
+
+    //     if (role == null)
+    //     {
+    //         throw new InvalidOperationException("Role không tồn tại!");
+    //     }
+
+    //     // Khởi tạo User
+    //     var user = new User
+    //     {
+    //         UserId = Guid.NewGuid(),
+    //         FullName = request.FullName.Trim(),
+    //         Email = email,
+
+    //         // Băm mật khẩu trước khi lưu
+    //         PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
+
+    //         RoleId = role.RoleId,
+    //         IsActive = true,
+    //         CreatedAt = DateTime.UtcNow
+    //     };
+
+    //     await _userRepository.AddAsync(user);
+    //     await _userRepository.SaveChangesAsync();
+
+    //     return user;
+    // }
+
+    // Tạo User mới
     public async Task<User> CreateUserAsync(CreateUserRequestDto request)
     {
         string email = request.Email.Trim().ToLowerInvariant();
@@ -69,7 +111,10 @@ public class UserService : IUserService
 
             RoleId = role.RoleId,
             IsActive = true,
-            CreatedAt = DateTime.UtcNow
+
+            // Khởi tạo thời gian tạo và cập nhật
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
         };
 
         await _userRepository.AddAsync(user);

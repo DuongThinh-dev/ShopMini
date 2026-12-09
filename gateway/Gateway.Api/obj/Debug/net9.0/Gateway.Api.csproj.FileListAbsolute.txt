@@ -31,3 +31,15 @@ D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\obj\Debug\net9.0\Gateway.Api.pdb
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\obj\Debug\net9.0\Gateway.Api.genruntimeconfig.cache
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\obj\Debug\net9.0\ref\Gateway.Api.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\bin\Debug\net9.0\ocelot.json
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\bin\Debug\net9.0\FluentValidation.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\bin\Debug\net9.0\IPAddressRange.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\bin\Debug\net9.0\Microsoft.AspNetCore.JsonPatch.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\bin\Debug\net9.0\Microsoft.AspNetCore.MiddlewareAnalysis.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\bin\Debug\net9.0\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\bin\Debug\net9.0\Microsoft.Extensions.DiagnosticAdapter.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\bin\Debug\net9.0\Newtonsoft.Json.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\bin\Debug\net9.0\Newtonsoft.Json.Bson.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\bin\Debug\net9.0\Ocelot.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\gateway\Gateway.Api\obj\Debug\net9.0\swae.build.ex.cache

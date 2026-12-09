@@ -186,11 +186,20 @@ public class CartService : ICartService
             return cart;
         }
 
+        // cart = new Cart
+        // {
+        //     CartId = Guid.NewGuid(),
+        //     UserId = userId,
+        //     CreatedAt = DateTime.UtcNow,
+        //     CartItems = new List<CartItem>()
+        // };
+
         cart = new Cart
         {
             CartId = Guid.NewGuid(),
             UserId = userId,
             CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow,
             CartItems = new List<CartItem>()
         };
 

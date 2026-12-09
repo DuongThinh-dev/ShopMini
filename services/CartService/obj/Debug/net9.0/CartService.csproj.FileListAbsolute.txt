@@ -70,3 +70,4 @@ D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\CartService
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\CartService\obj\Debug\net9.0\CartService.pdb
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\CartService\obj\Debug\net9.0\CartService.genruntimeconfig.cache
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\CartService\obj\Debug\net9.0\ref\CartService.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\CartService\obj\Debug\net9.0\swae.build.ex.cache

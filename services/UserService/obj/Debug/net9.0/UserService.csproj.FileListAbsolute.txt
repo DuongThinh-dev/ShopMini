@@ -71,3 +71,4 @@ D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\UserService
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\UserService\obj\Debug\net9.0\UserService.pdb
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\UserService\obj\Debug\net9.0\UserService.genruntimeconfig.cache
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\UserService\obj\Debug\net9.0\ref\UserService.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\UserService\obj\Debug\net9.0\swae.build.ex.cache

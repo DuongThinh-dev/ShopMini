@@ -1,11 +1,27 @@
 {
   "version": 2,
-  "dgSpecHash": "PyadvKhyml0=",
+  "dgSpecHash": "+2sH8UjgN7U=",
   "success": true,
   "projectFilePath": "D:\\Phát triển phần mềm hướng dịch vụ\\ShopMini\\gateway\\Gateway.Api\\Gateway.Api.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Admin\\.nuget\\packages\\microsoft.aspnetcore.openapi\\9.0.11\\microsoft.aspnetcore.openapi.9.0.11.nupkg.sha512",
-    "C:\\Users\\Admin\\.nuget\\packages\\microsoft.openapi\\1.6.17\\microsoft.openapi.1.6.17.nupkg.sha512"
+    "D:\\Development\\NuGet\\Packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\ipaddressrange\\6.3.0\\ipaddressrange.6.3.0.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\microsoft.aspnetcore.jsonpatch\\9.0.21\\microsoft.aspnetcore.jsonpatch.9.0.21.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\microsoft.aspnetcore.middlewareanalysis\\9.0.21\\microsoft.aspnetcore.middlewareanalysis.9.0.21.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\microsoft.aspnetcore.mvc.newtonsoftjson\\9.0.21\\microsoft.aspnetcore.mvc.newtonsoftjson.9.0.21.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\microsoft.aspnetcore.openapi\\9.0.11\\microsoft.aspnetcore.openapi.9.0.11.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\microsoft.csharp\\4.7.0\\microsoft.csharp.4.7.0.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.21\\microsoft.extensions.dependencyinjection.abstractions.9.0.21.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\microsoft.extensions.diagnosticadapter\\3.1.32\\microsoft.extensions.diagnosticadapter.3.1.32.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\microsoft.openapi\\1.6.17\\microsoft.openapi.1.6.17.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\newtonsoft.json.bson\\1.0.2\\newtonsoft.json.bson.1.0.2.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\ocelot\\25.0.2\\ocelot.25.0.2.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\system.diagnostics.diagnosticsource\\4.7.1\\system.diagnostics.diagnosticsource.4.7.1.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\microsoft.netcore.app.ref\\9.0.23\\microsoft.netcore.app.ref.9.0.23.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\microsoft.windowsdesktop.app.ref\\9.0.23\\microsoft.windowsdesktop.app.ref.9.0.23.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\microsoft.aspnetcore.app.ref\\9.0.23\\microsoft.aspnetcore.app.ref.9.0.23.nupkg.sha512",
+    "D:\\Development\\NuGet\\Packages\\microsoft.netcore.app.host.win-x64\\9.0.23\\microsoft.netcore.app.host.win-x64.9.0.23.nupkg.sha512"
   ],
   "logs": []
 }

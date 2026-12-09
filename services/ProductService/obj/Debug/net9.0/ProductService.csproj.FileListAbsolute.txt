@@ -79,3 +79,4 @@ D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\ProductServ
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\ProductService\obj\Debug\net9.0\ProductService.pdb
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\ProductService\obj\Debug\net9.0\ProductService.genruntimeconfig.cache
 D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\ProductService\obj\Debug\net9.0\ref\ProductService.dll
+D:\Phát triển phần mềm hướng dịch vụ\ShopMini\services\ProductService\obj\Debug\net9.0\swae.build.ex.cache

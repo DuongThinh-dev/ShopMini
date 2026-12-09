@@ -75,9 +75,12 @@ public class UserDbContext : DbContext
                 .HasColumnType("datetime2(0)")
                 .HasDefaultValueSql("SYSUTCDATETIME()");
 
+            // entity.Property(u => u.UpdatedAt)
+            //     .HasColumnType("datetime2(0)")
+            //     .IsRequired(false);
             entity.Property(u => u.UpdatedAt)
                 .HasColumnType("datetime2(0)")
-                .IsRequired(false);
+                .IsRequired();
 
             // Email không được trùng
             entity.HasIndex(u => u.Email)
