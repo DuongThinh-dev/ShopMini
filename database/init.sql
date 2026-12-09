@@ -11,6 +11,15 @@ không sử dụng ràng buộc khóa ngoại.
 - Trường UpdatedAt phải được ứng dụng làm mới khi một hàng được cập nhật.
 */
 
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_PADDING ON;
+SET ANSI_WARNINGS ON;
+SET ARITHABORT ON;
+SET CONCAT_NULL_YIELDS_NULL ON;
+SET NUMERIC_ROUNDABORT OFF;
+GO
+
 -- =========================================================
 -- 1. Tạo các Database
 -- =========================================================
