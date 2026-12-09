@@ -1,0 +1,176 @@
+
+services:
+
+  # ==================================
+  # SQL SERVER
+  # ==================================
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: shopmini-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    ports:
+      - "14330:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/bin/bash -c '</dev/tcp/localhost/1433'"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  # ==================================
+  # DATABASE INITIALIZATION
+  # ==================================
+  db-init:
+    image: mcr.microsoft.com/mssql-tools:latest
+    container_name: shopmini-db-init
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    volumes:
+      - ./database:/scripts:ro
+    entrypoint: ["/bin/bash", "-c"]
+    command: >
+      'if [ -x /opt/mssql-tools18/bin/sqlcmd ]; then
+        SQLCMD=/opt/mssql-tools18/bin/sqlcmd;
+      else
+        SQLCMD=/opt/mssql-tools/bin/sqlcmd;
+      fi;
+      until $$SQLCMD -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" >/dev/null 2>&1;
+      do sleep 5; done;
+      $$SQLCMD -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -i /scripts/init.sql &&
+      $$SQLCMD -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -i /scripts/seed.sql'
+    restart: "no"
+
+  # ==================================
+  # USER SERVICE
+  # ==================================
+  user-service:
+    build:
+      context: .
+      dockerfile: services/UserService/Dockerfile
+    container_name: shopmini-user
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=UserDB;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False;"
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  # ==================================
+  # PRODUCT SERVICE
+  # ==================================
+  product-service:
+    build:
+      context: .
+      dockerfile: services/ProductService/Dockerfile
+    container_name: shopmini-product
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=ProductDB;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False;"
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  # ==================================
+  # CART SERVICE
+  # ==================================
+  cart-service:
+    build:
+      context: .
+      dockerfile: services/CartService/Dockerfile
+    container_name: shopmini-cart
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=CartDB;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False;"
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  # ==================================
+  # ORDER SERVICE
+  # ==================================
+  order-service:
+    build:
+      context: .
+      dockerfile: services/OrderService/Dockerfile
+    container_name: shopmini-order
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=OrderDB;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False;"
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  # ==================================
+  # PAYMENT SERVICE
+  # ==================================
+  payment-service:
+    build:
+      context: .
+      dockerfile: services/PaymentService/Dockerfile
+    container_name: shopmini-payment
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=PaymentDB;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False;"
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  # ==================================
+  # GATEWAY API
+  # ==================================
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    container_name: shopmini-gateway
+    ports:
+      - "5258:8080"
+    depends_on:
+      - user-service
+      - product-service
+      - cart-service
+      - order-service
+      - payment-service
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  # ==================================
+  # FRONTEND
+  # ==================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: shopmini-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - gateway
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
