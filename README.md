@@ -1,48 +1,94 @@
-# ShopMini - Hệ thống E-commerce Kiến trúc Microservices
+# ShopMini - E-commerce Microservices
 
-Dự án môn học **Lập trình hướng dịch vụ (SOA / Microservices)** xây dựng hệ thống thương mại điện tử mini dựa trên nền tảng **.NET 9.0 (C# 13)**, **Entity Framework Core 9.0**, **SQL Server** và mô hình **Database-per-Service**.
+Dự án môn học **Lập trình hướng dịch vụ (SOA / Microservices)**, xây dựng hệ thống thương mại điện tử mini bằng **.NET 9, Entity Framework Core 9, SQL Server và Docker**.
 
----
+Hệ thống gồm 5 Microservices, API Gateway và Frontend, sử dụng kiến trúc Database-per-Service.
 
-## 📌 Tài liệu chi tiết dự án (Dành cho AI & Developers)
+## 1. Công nghệ
 
-Vui lòng đọc file chi tiết: **[PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md)** để nắm toàn bộ:
-- Cấu trúc thư mục và chi tiết từng file trong hệ thống.
-- Chi tiết 5 Microservices: `UserService`, `ProductService`, `CartService`, `OrderService`, `PaymentService`.
-- Sơ đồ cổng mạng (Ports), chuỗi kết nối (Connection Strings), cơ sở dữ liệu.
-- Danh mục toàn bộ API Endpoints & Request/Response DTOs.
-- Lịch sử các việc đã làm và lộ trình các việc tiếp theo.
+- Backend: C# / ASP.NET Core Web API (.NET 9)
+- ORM: Entity Framework Core 9
+- Database: SQL Server
+- Deployment: Docker, Docker Compose
+- Frontend: HTML, CSS, JavaScript
+- API Testing: Postman
 
----
+## 2. Cài đặt
 
-## 🚀 Các dịch vụ & Cổng mạng (Ports)
+Cài đặt các công cụ cần thiết:
 
-| Dịch vụ | Cổng HTTP | Cổng HTTPS | Database |
-| :--- | :--- | :--- | :--- |
-| **UserService** | `http://localhost:5104` | `https://localhost:7210` | `UserDB` |
-| **ProductService** | `http://localhost:5071` | `https://localhost:7117` | `ProductDB` |
-| **CartService** | `http://localhost:5290` | `https://localhost:7195` | `CartDB` |
-| **OrderService** | `http://localhost:5218` | `https://localhost:7130` | `OrderDB` |
-| **PaymentService** | `http://localhost:5151` | `https://localhost:7013` | `PaymentDB` |
-| **Gateway.Api** | `http://localhost:5258` | `https://localhost:7028` | *(Đang phát triển)* |
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- [Git](https://git-scm.com/downloads)
 
----
+## 3. Clone dự án
 
-## 🛠 Hướng dẫn khởi chạy nhanh
+```powershell
+git clone <GITHUB_REPOSITORY_URL>
+cd ShopMini
+```
 
-1. **Khởi tạo cơ sở dữ liệu:**
-   Chạy các file script trong thư mục `database/` theo thứ tự bằng SQL Server Management Studio (SSMS) hoặc Azure Data Studio:
-   - `database/init.sql` (Tạo 5 database, các bảng và ràng buộc)
-   - `database/seed.sql` (Chèn dữ liệu mẫu)
-   - `database/test-constraints.sql` (Kiểm thử các ràng buộc toàn vẹn)
+## 4. Tạo file `.env`
 
-2. **Biên dịch toàn bộ hệ thống:**
-   ```bash
-   dotnet build ShopMini.sln
-   ```
+Nếu dự án có `.env.example`, chạy:
 
-3. **Chạy một dịch vụ bất kỳ:**
-   ```bash
-   cd services/ProductService
-   dotnet run
-   ```
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Cập nhật mật khẩu SQL Server:
+
+```env
+MSSQL_SA_PASSWORD=YourNewStrongPassword@123
+```
+
+Lưu file và đóng Notepad.
+
+## 5. Chạy ShopMini bằng Docker
+
+Mở Docker Desktop, đợi Docker Engine khởi động hoàn tất.
+
+Tại thư mục gốc dự án, chạy lần lượt:
+
+```powershell
+docker compose config
+docker compose build
+docker compose up -d
+```
+
+Kiểm tra trạng thái:
+
+```powershell
+docker compose ps -a
+```
+
+## 6. Truy cập hệ thống
+
+- **Frontend:** http://localhost:8080
+- **Gateway API:** http://localhost:5258
+
+## 7. Tắt và khởi động lại
+
+Tắt hệ thống:
+
+```powershell
+docker compose down
+```
+
+Khởi động lại:
+
+```powershell
+docker compose up -d
+```
+
+Xem log khi gặp lỗi:
+
+```powershell
+docker compose logs -f
+```
+
+**Lưu ý:** Không sử dụng `docker compose down -v` nếu muốn giữ lại dữ liệu SQL Server trong Docker volumes.
+
+## 8. Tài liệu chi tiết
+
+Xem file [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md) để biết kiến trúc hệ thống, cấu trúc source code, API Endpoints, database và cấu hình các services.
